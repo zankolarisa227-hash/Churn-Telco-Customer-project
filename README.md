@@ -18,7 +18,7 @@
 <img src="https://img.shields.io/badge/license-MIT-informational?style=flat-square"/>
 <img src="https://img.shields.io/badge/rows-7%2C043-ff69b4?style=flat-square"/>
 <img src="https://img.shields.io/badge/features-21-orange?style=flat-square"/>
-
+<img src="https://img.shields.io/badge/🐱_Не_покидайте_нас-e84393?style=for-the-badge"/>
 <br/><br/>
 
 <a href="#цель"><img src="https://img.shields.io/badge/🎯_Цель-6C5CE7?style=for-the-badge"/></a>
