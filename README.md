@@ -3,15 +3,15 @@
 
 <img src="https://capsule-render.vercel.app/api?type=waving&color=0:667eea,50:764ba2,100:f093fb&height=220&section=header&text=Telco%20Churn%20Prediction&fontSize=55&fontColor=ffffff&animation=fadeIn&fontAlignY=38&desc=End-to-end%20ML%20pipeline%20%7C%20EDA%20%7C%20CatBoost%20%7C%20LogReg%20%7C%20MLP&descAlignY=58&descSize=18" width="100%"/>
 <div align="center">
-
-<img src="https://img.shields.io/badge/🐱_Не_покидайте_нас-e84393?style=for-the-badge"/>
+    <img src="https://img.shields.io/badge/🐱_Не_покидайте_нас-e84393?style=for-the-badge"/>
 
 <br/><br/>
 
-<img src="assets/cat-phone.gif" width="500" alt="Котик снимает трубку"/>
+<video width="100%" autoplay loop muted playsinline>
+  <source src="assets/cat-phone.mp4" type="video/mp4">
+</video>
 
 <sub>не покидайте нас</sub>
-
 </div>
 <br/>
 
