@@ -4,8 +4,6 @@
 
 <br/>
 
-<img src="https://img.shields.io/badge/🐱_Не_покидайте_нас-e84393?style=for-the-badge"/>
-
 <br/><br/>
 
 <img src="assets/cat-phone.gif" width="100%" alt="Котик снимает трубку"/>
