@@ -1,9 +1,8 @@
 <div align="center">
 
 <img src="https://capsule-render.vercel.app/api?type=waving&color=0:667eea,50:764ba2,100:f093fb&height=220&section=header&text=Telco%20Churn%20Prediction&fontSize=55&fontColor=ffffff&animation=fadeIn&fontAlignY=38&desc=End-to-end%20ML%20pipeline%20%7C%20EDA%20%7C%20CatBoost%20%7C%20LogReg%20%7C%20MLP&descAlignY=58&descSize=18" width="100%"/>
-  <br/>
 
-  <img src="assets-phonecat-phone.gif" width="200" alt="Котик снимает трубку"/>
+  <img src="assets-phonecat-phone.gif" width="300" alt="Котик снимает трубку"/>
   <br/>
 
 </div>
