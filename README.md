@@ -4,7 +4,7 @@
   <br/>
   <br/>
 
-  <img src="assets/cat-phone.gif" width="190" alt="Котик снимает трубку"/>
+  <img src="assets-phonecat-phone.gif" width="190" alt="Котик снимает трубку"/>
 
   <br/>
   <br/>
