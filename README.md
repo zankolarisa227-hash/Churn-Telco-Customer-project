@@ -1,35 +1,44 @@
 <div align="center">
 
-<img src="https://capsule-render.vercel.app/api?type=waving&color=0:667eea,50:764ba2,100:f093fb&height=220&section=header&text=Telco%20Churn%20Prediction&fontSize=55&fontColor=ffffff&animation=fadeIn&fontAlignY=38&desc=End-to-end%20ML%20pipeline%20%7C%20EDA%20%7C%20CatBoost%20%7C%20LogReg%20%7C%20MLP&descAlignY=58&descSize=18" width="100%"/>
+  <img src="https://capsule-render.vercel.app/api?type=waving&color=0:667eea,50:764ba2,100:f093fb&height=220&section=header&text=Telco%20Churn%20Prediction&fontSize=55&fontColor=ffffff&animation=fadeIn&fontAlignY=38&desc=End-to-end%20ML%20pipeline%20%7C%20EDA%20%7C%20CatBoost%20%7C%20LogReg%20%7C%20MLP&descAlignY=58&descSize=18" width="100%"/>
+
+  <br/><br/>
 
   <img src="assets-phonecat-phone.gif" width="300" alt="Котик снимает трубку"/>
+
+  <br/><br/>
+
+  <p>
+    <img src="https://img.shields.io/badge/Python-3.10+-3776AB?style=for-the-badge&logo=python&logoColor=white"/>
+    <img src="https://img.shields.io/badge/pandas-2.x-150458?style=for-the-badge&logo=pandas&logoColor=white"/>
+    <img src="https://img.shields.io/badge/scikit--learn-1.3+-F7931E?style=for-the-badge&logo=scikitlearn&logoColor=white"/>
+  </p>
+
+  <p>
+    <img src="https://img.shields.io/badge/CatBoost-1.2+-FFCC00?style=for-the-badge&logo=yandex&logoColor=black"/>
+    <img src="https://img.shields.io/badge/Jupyter-F37626?style=for-the-badge&logo=jupyter&logoColor=white"/>
+  </p>
+
   <br/>
 
-</div>
+  <p>
+    <img src="https://img.shields.io/badge/status-completed-success?style=flat-square"/>
+    <img src="https://img.shields.io/badge/ROC--AUC-see%20notebook-blueviolet?style=flat-square"/>
+    <img src="https://img.shields.io/badge/license-MIT-informational?style=flat-square"/>
+    <img src="https://img.shields.io/badge/rows-7%2C043-ff69b4?style=flat-square"/>
+    <img src="https://img.shields.io/badge/features-21-orange?style=flat-square"/>
+  </p>
 
-<img src="https://img.shields.io/badge/Python-3.10+-3776AB?style=for-the-badge&logo=python&logoColor=white"/>
-<img src="https://img.shields.io/badge/pandas-2.x-150458?style=for-the-badge&logo=pandas&logoColor=white"/>
-<img src="https://img.shields.io/badge/scikit--learn-1.3+-F7931E?style=for-the-badge&logo=scikitlearn&logoColor=white"/>
-<img src="https://img.shields.io/badge/CatBoost-1.2+-FFCC00?style=for-the-badge&logo=yandex&logoColor=black"/>
-<img src="https://img.shields.io/badge/Jupyter-F37626?style=for-the-badge&logo=jupyter&logoColor=white"/>
+  <br/>
 
-<br/><br/>
-
-<img src="https://img.shields.io/badge/status-completed-success?style=flat-square"/>
-<img src="https://img.shields.io/badge/ROC--AUC-see%20notebook-blueviolet?style=flat-square"/>
-<img src="https://img.shields.io/badge/license-MIT-informational?style=flat-square"/>
-<img src="https://img.shields.io/badge/rows-7%2C043-ff69b4?style=flat-square"/>
-<img src="https://img.shields.io/badge/features-21-orange?style=flat-square"/>
-
-<br/><br/>
-
-<a href="#цель"><img src="https://img.shields.io/badge/🎯_Цель-6C5CE7?style=for-the-badge"/></a>
-<a href="#данные"><img src="https://img.shields.io/badge/📁_Данные-00B894?style=for-the-badge"/></a>
-<a href="#eda"><img src="https://img.shields.io/badge/🔬_EDA-E17055?style=for-the-badge"/></a>
-<a href="#модели"><img src="https://img.shields.io/badge/🤖_Модели-0984E3?style=for-the-badge"/></a>
-<a href="#запуск"><img src="https://img.shields.io/badge/🚀_Запуск-FD79A8?style=for-the-badge"/></a>
+  <a href="#цель"><img src="https://img.shields.io/badge/🎯_Цель-6C5CE7?style=for-the-badge"/></a>
+  <a href="#данные"><img src="https://img.shields.io/badge/📁_Данные-00B894?style=for-the-badge"/></a>
+  <a href="#eda"><img src="https://img.shields.io/badge/🔬_EDA-E17055?style=for-the-badge"/></a>
+  <a href="#модели"><img src="https://img.shields.io/badge/🤖_Модели-0984E3?style=for-the-badge"/></a>
+  <a href="#запуск"><img src="https://img.shields.io/badge/🚀_Запуск-FD79A8?style=for-the-badge"/></a>
 
 </div>
+
 ---
 
 <div align="center">
