@@ -1,123 +1,293 @@
 
-# 📊 AI Search Suggestions Impact Analysis
+<div align="center">
 
-Исследование влияния ИИ-подсказок (autocomplete) на поведение пользователей в поисковом сервисе на исторических логах поисковых запросов, с подготовкой дизайна A/B-теста.
+<img src="https://capsule-render.vercel.app/api?type=waving&color=0:667eea,50:764ba2,100:f093fb&height=220&section=header&text=Telco%20Churn%20Prediction&fontSize=55&fontColor=ffffff&animation=fadeIn&fontAlignY=38&desc=End-to-end%20ML%20pipeline%20%7C%20EDA%20%7C%20CatBoost%20%7C%20LogReg%20%7C%20MLP&descAlignY=58&descSize=18" width="100%"/>
 
-![Python](https://img.shields.io/badge/Python-3.12-blue)
-![pandas](https://img.shields.io/badge/pandas-2.x-150458)
-![scikit-learn](https://img.shields.io/badge/scikit--learn-1.x-orange)
-![spaCy](https://img.shields.io/badge/spaCy-en__core__web__sm-09A3D5)
-![status](https://img.shields.io/badge/status-research-lightgrey)
+<br/>
+
+<!-- Бейджи-стек -->
+<img src="https://img.shields.io/badge/Python-3.10+-3776AB?style=for-the-badge&logo=python&logoColor=white"/>
+<img src="https://img.shields.io/badge/pandas-2.x-150458?style=for-the-badge&logo=pandas&logoColor=white"/>
+<img src="https://img.shields.io/badge/scikit--learn-1.3+-F7931E?style=for-the-badge&logo=scikitlearn&logoColor=white"/>
+<img src="https://img.shields.io/badge/CatBoost-1.2+-FFCC00?style=for-the-badge&logo=yandex&logoColor=black"/>
+<img src="https://img.shields.io/badge/Jupyter-F37626?style=for-the-badge&logo=jupyter&logoColor=white"/>
+
+<br/><br/>
+
+<!-- Статус проекта -->
+<img src="https://img.shields.io/badge/status-completed-success?style=flat-square"/>
+<img src="https://img.shields.io/badge/ROC--AUC-see%20notebook-blueviolet?style=flat-square"/>
+<img src="https://img.shields.io/badge/license-MIT-informational?style=flat-square"/>
+<img src="https://img.shields.io/badge/rows-7%2C043-ff69b4?style=flat-square"/>
+<img src="https://img.shields.io/badge/features-21-orange?style=flat-square"/>
+
+<br/><br/>
+
+<a href="#-цель"><img src="https://img.shields.io/badge/🎯_Цель-6C5CE7?style=for-the-badge"/></a>
+<a href="#-данные"><img src="https://img.shields.io/badge/📁_Данные-00B894?style=for-the-badge"/></a>
+<a href="#-eda"><img src="https://img.shields.io/badge/🔬_EDA-E17055?style=for-the-badge"/></a>
+<a href="#-модели"><img src="https://img.shields.io/badge/🤖_Модели-0984E3?style=for-the-badge"/></a>
+<a href="#-запуск"><img src="https://img.shields.io/badge/🚀_Запуск-FD79A8?style=for-the-badge"/></a>
+
+</div>
 
 ---
 
-## 🎯 Цель проекта
+<div align="center">
 
-На исторических данных поискового сервиса ответить на три вопроса:
+## 🎯 Цель
 
-1. **Кто** пользователи и **как** они взаимодействуют с подсказками?
-2. **Как** подсказки влияют на глубину сессии и конверсию (клики)?
-3. **Стоит ли** запускать A/B-тест и **как** его правильно спроектировать?
+</div>
 
-## 📁 Датасет
+> **Предсказать отток клиента телеком-оператора и понять, какие сегменты уходят чаще всего.**
 
-AOL Search Query Logs (`user-ct-test-collection-02.txt`) — реальные обезличенные логи поиска:
+<table align="center">
+<tr>
+<td align="center" width="33%">🔍<br/><b>Что влияет на отток?</b><br/><sub>χ², Mann–Whitney, VIF</sub></td>
+<td align="center" width="33%">🧩<br/><b>Кто уходит?</b><br/><sub>сегменты и портрет клиента</sub></td>
+<td align="center" width="33%">🤖<br/><b>Какая модель лучше?</b><br/><sub>LogReg vs CatBoost vs MLP</sub></td>
+</tr>
+</table>
 
-- ~3.3 млн событий, ~1.07 млн сессий, ~66 тыс. уникальных пользователей
-- Колонки: `AnonID`, `Query`, `QueryTime`, `ItemRank`, `ClickURL`
+---
 
-> ⚠️ В датасете **нет** реального флага «пользователь выбрал подсказку», поэтому в проекте
-> используется **синтетический прокси** `used_suggestion`, построенный по эвристике
-> (короткий запрос из 1–3 слов, только буквы). Это важное ограничение исследования.
+<div align="center">
 
-## 🔬 Методология
+## 📁 Данные
 
-### 1. Предобработка
-- Очистка пропусков, приведение типов
-- **Сегментация на сессии** по правилу: пауза > 30 мин между запросами одного пользователя → новая сессия
-- Фильтрация аномалий (мусорные длинные запросы, вероятные боты по аномальной глубине сессий)
+</div>
 
-### 2. EDA
-- Распределения: длина запроса, глубина сессии, длительность, CTR
-- Временны́е паттерны (по часам, дням недели, месяцам)
-- Корреляционная матрица поведенческих признаков
+<table align="center">
+<tr>
+<td>
 
-### 3. Сегментация пользователей
-**KMeans** (k=3) по признакам: `n_queries`, `n_clicks`, `duration_sec`, `avg_query_len`.
-Визуализация — через PCA.
+| 📊 Параметр | Значение |
+|:--|:--|
+| 📦 Строк | **7 043** |
+| 🧬 Признаков | **21** |
+| 🎯 Цель `Churn` | **26.5% Yes** / 73.5% No |
+| 🆔 Уникальных `customerID` | 7 043 |
+| 🕳️ Пропусков | 0 |
+| 👯 Дубликатов | 0 |
+| ⚠️ Особое | `TotalCharges` — `object` → 11 NaN после `to_numeric` |
 
-| Кластер | Профиль | Средняя глубина |
-|---|---|---|
-| 0 | «Обычные искатели» | ~3.3 запроса |
-| 1 | «Исследователи» | ~13.7 запросов |
-| 2 | «Быстрые / точечные» | ~1.7 запроса |
+</td>
+<td>
+📦 Telco Churn
+├── 👤 Демография
+│ ├── gender · SeniorCitizen
+│ └── Partner · Dependents
+├── 🌐 Услуги
+│ ├── PhoneService · MultipleLines
+│ ├── InternetService
+│ ├── OnlineSecurity · OnlineBackup
+│ ├── DeviceProtection · TechSupport
+│ └── StreamingTV · StreamingMovies
+└── 💳 Аккаунт
+├── tenure · Contract
+├── PaperlessBilling · PaymentMethod
+└── MonthlyCharges · TotalCharges
 
-### 4. NLP: извлечение гео-сущностей
-`spaCy` (NER, `GPE`/`LOC`) → доля запросов с гео ≈ **6.9%**.
-Проверена гипотеза: чем выше «гео-концентрация» пользователя, тем **ниже** click rate
-(0.60 → 0.52 → 0.44 по группам).
+text
 
-### 5. Статистическая проверка
-- Welch t-test (неравные дисперсии)
-- **Bootstrap 95% CI** для разницы средних (10 000 итераций)
+</td>
+</tr>
+</table>
 
-### 6. Power Analysis
-Расчёт минимального размера выборки (MDE = 5%, α = 0.05, power = 0.8)
-для каждой ключевой метрики.
+---
 
-## 📈 Ключевые результаты
+<div align="center">
 
-| Метрика | Без подсказок | С подсказками | Lift | 95% CI |
-|---|---|---|---|---|
-| Глубина сессии | 2.82 | 3.68 | **+30.8%** | [0.85, 0.89] |
-| Клики за сессию | 1.51 | 1.84 | **+21.6%** | [0.31, 0.34] |
-| Длительность (сек) | 313 | 556 | **+77.4%** | [239, 247] |
+## 🔬 EDA
 
-Эффект **гетерогенный** по кластерам (сильнее всего в «быстром» кластере — +75%)
-и по гео-категориям (сильнее в «гео-ориентированных» — +40%).
+### 📉 Мультиколлинеарность (VIF)
 
-## ✅ Рекомендации по A/B-тесту
+</div>
 
-1. **Запускать** — эффект большой, стабильный и подтверждён бутстрапом.
-2. **Рандомизация на уровне пользователя**, не сессии (иначе — leakage и carryover).
-3. **Размер выборки** при MDE=5%:
-   - глубина сессии: ≥ 9 764 польз. на группу
-   - клики: ≥ 17 624
-   - длительность: ≥ 29 900
-   В датасете 65 979 пользователей — **достаточно**.
-4. **Основная метрика** — клики/сессию; **guardrail** — длительность (риск «залипания»).
-5. **Стратифицировать** по кластеру поведения, т.к. эффект гетерогенный.
+<table align="center">
+<tr>
+<td width="60%">
 
-## ⚠️ Ограничения
+| Признак | VIF | Бар |
+|:--|:--:|:--|
+| `TotalCharges` | **9.53** | `███████████████████` 🔴 |
+| `tenure` | 5.84 | `████████████` 🟠 |
+| `MonthlyCharges` | 3.31 | `███████` 🟡 |
+| `SeniorCitizen` | 1.05 | `██` 🟢 |
 
-- `used_suggestion` — **синтетический прокси**, а не реальный факт использования подсказки.
-- Историческое поведение ≠ причинный эффект (корреляция, selection bias).
-- Датасет AOL — старое и спорное по приватности; выводы — методические, не продуктовые.
-- Кластеризация по 4 признакам — иллюстративная, без валидации устойчивости (нет silhouette / stability check).
+</td>
+<td width="40%">
 
-## 🛠 Стек
+> 💡 `TotalCharges` ≈ f(`tenure`, `MonthlyCharges`)
+>
+> **Рекомендация:** оставить `tenure + MonthlyCharges`, а `TotalCharges` удалить.
 
-`pandas` · `numpy` · `scikit-learn` · `spaCy` · `scipy` · `statsmodels` · `matplotlib` · `seaborn` · `plotly`
+</td>
+</tr>
+</table>
 
-## 🚀 Как запустить
+<div align="center">
 
-```bash
+### 🎯 Связь с оттоком (χ²)
+
+</div>
+
+```text
+Contract          ████████████████████████████  1184.6  ⭐⭐⭐⭐⭐
+OnlineSecurity    ██████████████████████       850.0   ⭐⭐⭐⭐⭐
+TechSupport       █████████████████████        828.2   ⭐⭐⭐⭐⭐
+InternetService   ██████████████████           732.3   ⭐⭐⭐⭐⭐
+PaymentMethod     ████████████████             648.1   ⭐⭐⭐⭐⭐
+OnlineBackup      ███████████████              601.8   ⭐⭐⭐⭐
+DeviceProtection  █████████████                558.4   ⭐⭐⭐⭐
+StreamingMovies   █████████                    375.7   ⭐⭐⭐
+StreamingTV       ████████                     374.2   ⭐⭐⭐
+PaperlessBilling  ██████                       258.3   ⭐⭐
+Dependents        ████                         189.1   ⭐⭐
+Partner           ███                          158.7   ⭐⭐
+MultipleLines     ▏                             11.3   ⚪
+PhoneService      ▏                              0.9   ⚪
+gender            ▏                              0.5   ⚪
+customerID        ⚠️ артефакт уникальности
+<div align="center">
+🧑‍🤝‍🧑 Доля оттока по сегментам
+</div><table align="center"> <tr> <td valign="top">
+📝 Contract
+
+Month-to-month ████████████████████████ 42.7%
+One year ██████ 11.3%
+Two year ██ 2.8%
+
+🌐 InternetService
+
+Fiber optic ████████████████████████ 41.9%
+DSL ███████████ 19.0%
+No internet ████ 7.4%
+
+</td> <td valign="top">
+💳 PaymentMethod
+
+Electronic check ████████████████████████ 45.3%
+Mailed check ███████████ 19.1%
+Bank transfer ██████████ 16.7%
+Credit card █████████ 15.2%
+
+👴 SeniorCitizen
+
+1 (senior) ████████████████████████ 41.7%
+0 ██████████████ 23.6%
+
+</td> </tr> </table><div align="center">
+👤 Портрет уходящего клиента
+</div><table align="center"> <tr> <th>Метрика</th> <th>💚 Stay</th> <th>💔 Churn</th> <th>Δ</th> </tr> <tr> <td><code>tenure</code> (медиана)</td> <td>38.0</td> <td>10.0</td> <td>🔻 −28</td> </tr> <tr> <td><code>MonthlyCharges</code> (медиана)</td> <td>64.4</td> <td>79.6</td> <td>🔺 +15.2</td> </tr> <tr> <td><code>TotalCharges</code> (медиана)</td> <td>1679.5</td> <td>703.6</td> <td>🔻 −975.9</td> </tr> </table><div align="center">
+🧑‍💼 Короткий стаж · помесячный контракт · Fiber optic · электронный чек · без OnlineSecurity и TechSupport · старше 60
+
+</div>
+<div align="center">
+🤖 Модели
+</div><table align="center"> <tr> <td align="center" width="33%">
+🟦 Logistic Regression
+baseline
+
+Pipeline: StandardScaler + OneHotEncoder
+
+Быстрая, интерпретируемая
+
+Хороша для сравнения
+
+</td> <td align="center" width="33%">
+🟨 CatBoost
+main model
+
+Нативно работает с категориями
+
+Устойчив к выбросам
+
+RandomizedSearchCV
+
+</td> <td align="center" width="33%">
+🟪 MLP
+neural baseline
+
+Скрытые слои на масштабированных признаках
+
+Чувствителен к seed
+
+Проверка нелинейности
+
+</td> </tr> </table><div align="center">
+Валидация: StratifiedKFold · Метрики: ROC-AUC · PR-AUC · F1 · Precision · Recall · Confusion matrix · ROC/PR-кривые
+
+</div>
+<div align="center">
+🛠 Стек
+<img src="https://skillicons.dev/icons?i=python,pandas,sklearn,jupyter,matplotlib&theme=dark" />
+
+
+
+pandas · numpy · scikit-learn · catboost · scipy · statsmodels · matplotlib · seaborn · plotly
+
+</div>
+<div align="center">
+🚀 Запуск
+</div>
+bash
+# 1. Клонируем
 git clone <repo>
+cd telco-churn
+
+# 2. Зависимости
 pip install -r requirements.txt
-python -m spacy download en_core_web_sm
-jupyter notebook project_file.ipynb
-```
 
-Датасет `user-ct-test-collection-02.txt` нужно положить в корень проекта
-(скачивается отдельно, в репозиторий не включён из‑за размера).
+# 3. Данные
+# положить WA_Fn-UseC_-Telco-Customer-Churn.csv в data/processed/
+# (или ноутбук скачает по URL автоматически)
 
-## 🗂 Структура
+# 4. Запуск
+jupyter notebook telco_churn_clean.ipynb
+<div align="center">
+🗂 Структура
+</div>
+text
+telco-churn/
+│
+├── 📓 telco_churn_clean.ipynb              # основной ноутбук
+│
+├── 📂 data/
+│   └── 📂 processed/
+│       └── 📄 WA_Fn-UseC_-Telco-Customer-Churn.csv
+│
+└── 📖 README.md
+<div align="center">
+⚠️ Ограничения
+</div><table align="center"> <tr> <td width="50%">
+🚧 EDA не завершён
 
-```
-.
-├── project_file.ipynb              # основной ноутбук
-├── search_logs_cleaned.csv         # очищенные логи
-├── session_features.csv            # агрегаты по сессиям
-├── session_features_with_geo.csv   # + гео-признаки и кластеры
-└── README.md
-```
+<sub>часть разделов помечена как требующая дополнения</sub>
+
+🔗 Мультиколлинеарность
+
+<sub>TotalCharges ≈ f(tenure, MonthlyCharges) — зафиксировать выбор признаков</sub>
+
+⚖️ Дисбаланс 26.5%
+
+<sub>accuracy не показательна → PR-AUC / F1 / recall по Yes</sub>
+
+</td> <td width="50%">
+🆔 customerID
+
+<sub>уникальный идентификатор, ложная значимость в χ²</sub>
+
+⏳ Статичный датасет
+
+<sub>нет временного аспекта и мониторинга дрейфа</sub>
+
+🧪 MLP чувствителен к seed
+
+<sub>CatBoost требует настройки cat_features</sub>
+
+</td> </tr> </table>
+<div align="center"><img src="https://capsule-render.vercel.app/api?type=waving&color=0:f093fb,50:764ba2,100:667eea&height=120&section=footer&animation=twinkling" width="100%"/>
+<sub>Сделано с 💜 · pandas · scikit-learn · CatBoost</sub>
+
+</div> ``
