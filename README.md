@@ -2,15 +2,16 @@
 <div align="center">
 
 <img src="https://capsule-render.vercel.app/api?type=waving&color=0:667eea,50:764ba2,100:f093fb&height=220&section=header&text=Telco%20Churn%20Prediction&fontSize=55&fontColor=ffffff&animation=fadeIn&fontAlignY=38&desc=End-to-end%20ML%20pipeline%20%7C%20EDA%20%7C%20CatBoost%20%7C%20LogReg%20%7C%20MLP&descAlignY=58&descSize=18" width="100%"/>
+
+<br/>
+
 <img src="https://img.shields.io/badge/🐱_Не_покидайте_нас-e84393?style=for-the-badge"/>
 
 <br/><br/>
 
-<video width="100%" autoplay loop muted playsinline>
-  <source src="assets/cat-phone.mp4" type="video/mp4">
-</video>
-</div>
-<br/>
+<img src="assets/cat-phone.gif" width="100%" alt="Котик снимает трубку"/>
+
+<br/><br/>
 
 <img src="https://img.shields.io/badge/Python-3.10+-3776AB?style=for-the-badge&logo=python&logoColor=white"/>
 <img src="https://img.shields.io/badge/pandas-2.x-150458?style=for-the-badge&logo=pandas&logoColor=white"/>
@@ -25,6 +26,7 @@
 <img src="https://img.shields.io/badge/license-MIT-informational?style=flat-square"/>
 <img src="https://img.shields.io/badge/rows-7%2C043-ff69b4?style=flat-square"/>
 <img src="https://img.shields.io/badge/features-21-orange?style=flat-square"/>
+
 <br/><br/>
 
 <a href="#цель"><img src="https://img.shields.io/badge/🎯_Цель-6C5CE7?style=for-the-badge"/></a>
@@ -34,7 +36,6 @@
 <a href="#запуск"><img src="https://img.shields.io/badge/🚀_Запуск-FD79A8?style=for-the-badge"/></a>
 
 </div>
-
 ---
 
 <div align="center">
